@@ -125,25 +125,23 @@ def configure_matplotlib_dark():
 
 
 def compute_shap_values(model, data):
-    """Compute SHAP values resiliently across SHAP library versions."""
-    if isinstance(model, xgb.XGBClassifier):
-        explainer = shap.TreeExplainer(model)
-    else:
-        explainer = shap.TreeExplainer(model, data, check_additivity=False)
+    """Compute SHAP values resiliently across SHAP library versions and model types."""
+    # Always use TreeExplainer without background data for all tree-based models.
+    # Passing `data` as background to sklearn models (RF, CART) causes shape mismatches.
+    explainer = shap.TreeExplainer(model)
         
     raw_sv = explainer.shap_values(data)
     
-    # Handle SHAP v0.51.0+ 3D array output format
-    if isinstance(raw_sv, list):
+    # Handle SHAP v0.51.0+ 3D array output format (samples, features, classes)
+    if isinstance(raw_sv, np.ndarray) and raw_sv.ndim == 3:
+        n_classes = raw_sv.shape[2]
+        return explainer, [raw_sv[:, :, i] for i in range(n_classes)]
+    # Handle older SHAP list-of-arrays format (one array per class)
+    elif isinstance(raw_sv, list):
         return explainer, raw_sv
-    elif isinstance(raw_sv, np.ndarray):
-        if raw_sv.ndim == 3: # (samples, features, classes)
-            n_classes = raw_sv.shape[2]
-            shap_list = [raw_sv[:, :, i] for i in range(n_classes)]
-            return explainer, shap_list
-        else:
-            return explainer, [raw_sv]
-    return explainer, raw_sv
+    # Handle single 2D array (binary or single output)
+    else:
+        return explainer, [raw_sv]
 
 # ---------------------------------------------------------
 # API Endpoints

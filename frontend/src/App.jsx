@@ -21,7 +21,7 @@ function App() {
   useEffect(() => {
     // Initial fetch
     axios.get(`${API_BASE}/data-summary`).then(res => setDataSummary(res.data)).catch(console.error);
-    
+
     // Live polling for system status (Ultimate Flex for Web Apps)
     const checkStatus = () => {
       axios.get(`${API_BASE}/status`)
@@ -81,14 +81,14 @@ function App() {
             <Target size={18} /> <span><b>Predictor</b> — Live Risk Check</span>
           </NavLink>
           <NavLink to="/settings" className={({ isActive }) => `sidebar-link ${isActive ? 'active' : ''}`}>
-             <Settings size={18} /> <span><b>Settings</b> — System Config</span>
+            <Settings size={18} /> <span><b>Settings</b> — System Config</span>
           </NavLink>
         </div>
 
         {/* Live System State Component */}
         <div className="glass-card" style={{ padding: '16px 18px', background: 'rgba(0,0,0,0.4)', borderColor: 'rgba(255,255,255,0.03)' }}>
           <p style={{ color: '#5a6380', fontSize: '0.65rem', textTransform: 'uppercase', letterSpacing: '1.5px', margin: '0 0 12px 0' }}>Engine Status</p>
-          
+
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '10px' }}>
             <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>AI Models</span>
             {isTrained ? (
@@ -97,7 +97,7 @@ function App() {
                 TRAINED & ACTIVE
               </span>
             ) : (
-               <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#ff5252', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#ff5252', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ width: 6, height: 6, background: '#ff5252', borderRadius: '50%', display: 'inline-block' }}></span>
                 WIPED (Require Training)
               </span>
@@ -110,10 +110,10 @@ function App() {
           </div>
 
           {dataSummary && (
-             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-               <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Synthetic Batch</span>
-               <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-gold)' }}>{dataSummary.total_records.toLocaleString()} Records</span>
-             </div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Synthetic Batch</span>
+              <span style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--accent-gold)' }}>{dataSummary.total_records.toLocaleString()} Records</span>
+            </div>
           )}
         </div>
       </div>

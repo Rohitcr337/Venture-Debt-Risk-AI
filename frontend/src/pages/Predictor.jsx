@@ -8,7 +8,7 @@ function PredictorPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [result, setResult] = useState(null);
-  
+
   // Form State
   const [inputs, setInputs] = useState({
     monthly_burn_rate: 151525,
@@ -31,7 +31,7 @@ function PredictorPage() {
     axios.get(`${API_BASE}/status`).then(res => {
       if (!res.data.is_trained) setError("Models not trained yet.");
     }).catch(() => setError("Backend disconnected."));
-    
+
     // Get feature metadata
     axios.get(`${API_BASE}/features`).then(res => setFeaturesInfo(res.data)).catch(console.error);
   }, []);
@@ -116,21 +116,21 @@ function PredictorPage() {
       {error && <div className="glass-card" style={{ textAlign: 'center', padding: '40px', color: '#ff5252' }}>{error} - Make sure models are trained first.</div>}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '32px' }}>
-        
+
         {/* Form Inputs */}
         <div style={{ opacity: error ? 0.5 : 1, pointerEvents: error ? 'none' : 'auto' }}>
           <h3>📝 Startup Profile</h3>
           <form className="glass-card" onSubmit={handlePredict} style={{ display: 'flex', flexDirection: 'column', gap: '16px', padding: '24px' }}>
-            
+
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Monthly Burn ($)</label>
-                <input type="number" name="monthly_burn_rate" value={inputs.monthly_burn_rate} onChange={handleChange} 
+                <input type="number" name="monthly_burn_rate" value={inputs.monthly_burn_rate} onChange={handleChange}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }} />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Cash Runway (Months)</label>
-                <input type="number" name="cash_runway_months" value={inputs.cash_runway_months} onChange={handleChange} 
+                <input type="number" name="cash_runway_months" value={inputs.cash_runway_months} onChange={handleChange}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }} />
               </div>
             </div>
@@ -138,59 +138,59 @@ function PredictorPage() {
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>ARR ($)</label>
-                <input type="number" name="arr" value={inputs.arr} onChange={handleChange} 
+                <input type="number" name="arr" value={inputs.arr} onChange={handleChange}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }} />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>MoM Growth (%)</label>
-                 <input type="number" step="0.01" name="mom_growth_rate" value={inputs.mom_growth_rate} onChange={handleChange} 
+                <input type="number" step="0.01" name="mom_growth_rate" value={inputs.mom_growth_rate} onChange={handleChange}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }} />
               </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
-               <div>
-                  <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Investor Tier</label>
-                  <select name="investor_tier" value={inputs.investor_tier} onChange={handleChange} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }}>
-                    {["Tier 1", "Tier 2", "Angel"].map(k => <option key={k} value={k}>{k}</option>)}
-                  </select>
-               </div>
-               <div>
-                  <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Market Sector</label>
-                  <select name="market_sector" value={inputs.market_sector} onChange={handleChange} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }}>
-                    {["SaaS", "Fintech", "Healthtech", "E-commerce", "DeepTech"].map(k => <option key={k} value={k}>{k}</option>)}
-                  </select>
-               </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Investor Tier</label>
+                <select name="investor_tier" value={inputs.investor_tier} onChange={handleChange} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }}>
+                  {["Tier 1", "Tier 2", "Angel"].map(k => <option key={k} value={k}>{k}</option>)}
+                </select>
+              </div>
+              <div>
+                <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Market Sector</label>
+                <select name="market_sector" value={inputs.market_sector} onChange={handleChange} style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }}>
+                  {["SaaS", "Fintech", "Healthtech", "E-commerce", "DeepTech"].map(k => <option key={k} value={k}>{k}</option>)}
+                </select>
+              </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '16px' }}>
               <div>
                 <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Last Funding ($)</label>
-                <input type="number" name="last_funding_round" value={inputs.last_funding_round} onChange={handleChange} 
+                <input type="number" name="last_funding_round" value={inputs.last_funding_round} onChange={handleChange}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }} />
               </div>
               <div>
                 <label style={{ display: 'block', fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Debt/Equity Ratio</label>
-                <input type="number" step="0.1" name="debt_to_equity_ratio" value={inputs.debt_to_equity_ratio} onChange={handleChange} 
+                <input type="number" step="0.1" name="debt_to_equity_ratio" value={inputs.debt_to_equity_ratio} onChange={handleChange}
                   style={{ width: '100%', padding: '10px 14px', borderRadius: '8px', background: 'var(--glass-bg)', color: 'white', border: '1px solid var(--glass-border)', outline: 'none' }} />
               </div>
             </div>
-            
+
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px', marginTop: '16px' }}>
               <div>
-                 <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Founder Exp.</label>
-                 <input type="range" name="founder_experience_score" min="0" max="10" step="1" value={inputs.founder_experience_score} onChange={handleChange} style={{ width: '100%', marginTop: '8px' }} />
-                 <div style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--accent-gold)' }}><b>{inputs.founder_experience_score}</b></div>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Founder Exp.</label>
+                <input type="range" name="founder_experience_score" min="0" max="10" step="1" value={inputs.founder_experience_score} onChange={handleChange} style={{ width: '100%', marginTop: '8px' }} />
+                <div style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--accent-gold)' }}><b>{inputs.founder_experience_score}</b></div>
               </div>
               <div>
-                 <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>LTV Ratio</label>
-                 <input type="range" name="loan_to_value_ratio" min="0" max="1" step="0.05" value={inputs.loan_to_value_ratio} onChange={handleChange} style={{ width: '100%', marginTop: '8px' }} />
-                 <div style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--accent-gold)' }}><b>{inputs.loan_to_value_ratio.toFixed(2)}</b></div>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>LTV Ratio</label>
+                <input type="range" name="loan_to_value_ratio" min="0" max="1" step="0.05" value={inputs.loan_to_value_ratio} onChange={handleChange} style={{ width: '100%', marginTop: '8px' }} />
+                <div style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--accent-gold)' }}><b>{inputs.loan_to_value_ratio.toFixed(2)}</b></div>
               </div>
               <div>
-                 <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Warrant Cov.</label>
-                 <input type="range" name="warrant_coverage_pct" min="0" max="0.30" step="0.01" value={inputs.warrant_coverage_pct} onChange={handleChange} style={{ width: '100%', marginTop: '8px' }} />
-                 <div style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--accent-gold)' }}><b>{(inputs.warrant_coverage_pct * 100).toFixed(0)}%</b></div>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>Warrant Cov.</label>
+                <input type="range" name="warrant_coverage_pct" min="0" max="0.30" step="0.01" value={inputs.warrant_coverage_pct} onChange={handleChange} style={{ width: '100%', marginTop: '8px' }} />
+                <div style={{ textAlign: 'center', fontSize: '0.85rem', color: 'var(--accent-gold)' }}><b>{(inputs.warrant_coverage_pct * 100).toFixed(0)}%</b></div>
               </div>
             </div>
 
@@ -212,11 +212,11 @@ function PredictorPage() {
           ) : (
             <div className="animate-fadein">
               <div className="glass-card" style={{ textAlign: 'center', padding: '32px 24px', marginBottom: '24px' }}>
-                 <p style={{ color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.85rem', marginBottom: '8px' }}>Predicted Risk Category</p>
-                 <div className={`risk-badge ${getRiskBadgeClass(result.predicted_tier)}`} style={{ margin: '16px auto' }}>
-                    {result.predicted_tier} Risk
-                 </div>
-                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '16px' }}>Using Model: <b style={{ color: 'var(--text-primary)' }}>{result.model_used}</b></p>
+                <p style={{ color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '2px', fontSize: '0.85rem', marginBottom: '8px' }}>Predicted Risk Category</p>
+                <div className={`risk-badge ${getRiskBadgeClass(result.predicted_tier)}`} style={{ margin: '16px auto' }}>
+                  {result.predicted_tier} Risk
+                </div>
+                <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginTop: '16px' }}>Using Model: <b style={{ color: 'var(--text-primary)' }}>{result.model_used}</b></p>
               </div>
 
               {/* Confidence Scores */}
@@ -240,13 +240,13 @@ function PredictorPage() {
 
               {/* Rationale & SHAP */}
               <div className="glass-card" style={{ padding: '24px', marginBottom: '24px' }}>
-                 <h4 style={{ margin: '0 0 16px 0', color: 'var(--text-primary)' }}>Analysis Rationale</h4>
-                 <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem' }}>{result.rationale}</p>
-                 
-                 <h4 style={{ margin: '24px 0 16px 0', color: 'var(--text-primary)' }}>Why? (SHAP Waterfall)</h4>
-                 {result.shap_image_base64 && (
-                   <img src={result.shap_image_base64} alt="SHAP Waterfall" style={{ width: '100%', borderRadius: '8px' }} />
-                 )}
+                <h4 style={{ margin: '0 0 16px 0', color: 'var(--text-primary)' }}>Analysis Rationale</h4>
+                <p style={{ color: 'var(--text-secondary)', lineHeight: 1.6, fontSize: '0.95rem' }}>{result.rationale}</p>
+
+                <h4 style={{ margin: '24px 0 16px 0', color: 'var(--text-primary)' }}>Why? (SHAP Waterfall)</h4>
+                {result.shap_image_base64 && (
+                  <img src={result.shap_image_base64} alt="SHAP Waterfall" style={{ width: '100%', borderRadius: '8px' }} />
+                )}
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
